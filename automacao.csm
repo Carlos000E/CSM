@@ -1,0 +1,16 @@
+use fs, io
+
+// cria dois arquivos de exemplo
+write("dados_a.csv", "id,valor\n1,10\n2,-3\n3,7\n")
+write("dados_b.csv", "id,valor\n1,-1\n2,4\n3,8\n4,-9\n")
+
+// limpa todos: mantém só valor > 0
+for f in files("dados_*.csv") {
+    limpo = read_csv(f) |> where(valor > 0)
+    save(limpo, "limpo_" + f)
+    print(f, "->", len(limpo), "linhas válidas")
+}
+
+resumo = read_csv("limpo_dados_b.csv")
+describe(resumo)
+print(resumo)
