@@ -1,0 +1,35 @@
+use stats, linalg, plot
+
+// Simulação: queda livre com ruído de medição
+seed(42)
+g = 9.81
+t = linspace(0, 2, 11)
+altura = 100 - 0.5 * g * t ^ 2 + randn(11) * 0.3
+
+print("tempo:", t)
+print("altura média:", mean(altura))
+print("desvio padrão:", std(altura))
+
+plot(altura, t, title: "Altura (m) x tempo (s)")
+
+// regressão linear: altura x t²
+fit = linreg(t ^ 2, altura)
+print("g estimado:", -2 * fit[0])
+
+// álgebra linear: resolve A x = b
+A = [[2, 1], [1, 3]]
+b = [3, 5]
+x = solve(A, b)
+print("x =", x)
+print("A @ x =", A @ x)
+
+// funções, integração numérica e pipe
+fn f(x: float) -> float {
+    return x ^ 2
+}
+print("integral de x^2 em [0,3]:", integrate(f, 0, 3))
+
+soma = 1..6
+  |> map(v => v ^ 2)
+  |> sum
+print("soma dos quadrados de 1 a 5:", soma)
